@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first included side length is two, where the chord parameter can be three.",
+      "clause": "side-length",
+      "conclusion": "Every side length in the stated domain receives the bound.",
+      "definitions": "The same side length occurs in the hexagon, in the discrepancy candidate interval, and in the conclusion.",
+      "dependencies": "Frozen Target.lean lines 60–78 and paper layout lines 896–904 and 956–962.",
+      "hypotheses": "The lower endpoint is explicit and is the same endpoint used by Corollary 5.2.",
+      "nonvacuity": "Two belongs to the side-length domain, and the paper constructs an admissible partition at twelve.",
+      "quantifiers": "The universal binder ranges over integer side lengths with a witness that the side length is at least two.",
+      "scope_and_credit": "Roldán’s three-piece corollary gives the comparison domain. The frozen answer and Trureturing’s theorem use the same endpoint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cell inequalities include the hexagon boundary and exclude cells that extend outside it.",
+      "clause": "hexagon-and-partition",
+      "conclusion": "The admissible labeled partitions in the target represent the paper’s geometric partitions, with arbitrary labeling of their four pieces.",
+      "definitions": "The axial basis consists of two unit vectors at sixty degrees. Closing the two triangle orientations in each lattice cell gives elementary triangles. The six bounds on the two axial coordinates and their sum give the regular lattice hexagon.",
+      "dependencies": "Frozen Target.lean lines 5–34 and 74–76, paper layout lines 67–75 and 956–982, and repaired Solution.lean lines 5–69.",
+      "hypotheses": "Coverage uses an equivalence, so it also excludes cells outside the hexagon. Pairwise disjoint cell sets give disjoint piece interiors while allowing shared edges and vertices. Each piece is nonempty and its closed realization is convex. The separate noncongruence clause covers the remaining condition in the excerpt.",
+      "nonvacuity": "The four pieces of the side-twelve construction in Corollary 5.5 can be labeled and represented by their cells.",
+      "quantifiers": "Each of the four labels carries a finite cell set. The partition laws range over every cell and over the relevant labels.",
+      "scope_and_credit": "The target follows Roldán’s definition of convex polyiamond partitions and admits all four forms in her Proposition 7.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A reflected copy counts as congruent. Equal area alone leaves congruence to be tested by the piece shapes.",
+      "clause": "plane-congruence",
+      "conclusion": "The same pairs of pieces are excluded by the manuscript and the Lean target.",
+      "definitions": "The quadratic form on axial coordinate differences is the squared Euclidean distance in the sixty-degree basis. Its distance-preserving bijections include translations and reflections.",
+      "dependencies": "Frozen Target.lean lines 36–46 and 74–76, paper layout lines 70–75 and 963–982, and repaired Solution.lean lines 71–76.",
+      "hypotheses": "The target excludes congruence between any two distinct pieces in addition to requiring the partition conditions.",
+      "nonvacuity": "The paper’s side-twelve example has two pieces of area 216, distinguished by a parallelogram and a non-parallelogram trapezoid.",
+      "quantifiers": "Pairwise ranges over distinct labels. A congruence uses a bijection of the entire real plane and preserves distances for every pair of points.",
+      "scope_and_credit": "The isometry convention is Roldán’s. The Trureturing proof uses reflections and rotations when excluding small-defect configurations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated area values are allowed, including at an extremum.",
+      "clause": "area-and-defect",
+      "conclusion": "Subtracting the minimum area from the maximum computes the manuscript defect.",
+      "definitions": "Area is cell cardinality as an integer. Taking the image in a finite set merges repeated areas while preserving their extrema.",
+      "dependencies": "Frozen Target.lean lines 48–58, paper layout lines 70–75 and 956–962, and repaired Solution.lean lines 78–96.",
+      "hypotheses": "The definitions use four labels. The partition hypotheses guarantee valid unit-triangle counts for all four pieces.",
+      "nonvacuity": "The four labels make the image of the area function nonempty. The example areas 215, 216, 216, and 217 give defect two.",
+      "quantifiers": "The area is evaluated at each of the four labels, and the maximum and minimum range over their area values.",
+      "scope_and_credit": "The defect is Roldán’s. The solution transports the finite set of areas and its extrema to use Trureturing’s estimate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The open interval excludes the centered and zero-area cap endpoints. At side length two there is a single candidate.",
+      "clause": "minimum-chord-discrepancy",
+      "conclusion": "The two definitions take the same minimum over the same nonempty set.",
+      "definitions": "The finite candidate image uses the absolute value of twice the square of the chord parameter minus five times the square of the side length. By Lemma 2.2 this is twice the absolute difference between the cap area and one quarter of the hexagon area.",
+      "dependencies": "Frozen README.md line 9, Target.lean lines 60–70, paper Lemma 2.2, and LowerBound.lean lines 28–56.",
+      "hypotheses": "The endpoint hypothesis provides the candidate one more than the side length.",
+      "nonvacuity": "Every allowed side length supplies at least one candidate. The small-defect geometry supplies a candidate realized by an actual piece.",
+      "quantifiers": "For each allowed side length the minimum ranges over all integers strictly between the side length and twice the side length.",
+      "scope_and_credit": "The discrepancy adapts the paper’s chord area method to the four-piece mean and is the quantity in Trureturing’s theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For defect at least the side length the bound follows from the side-length term, including equality. Otherwise the proof supplies an actual off-center chord piece.",
+      "clause": "four-piece-lower-bound",
+      "conclusion": "The minimum of the side length and the ceiling term is at most the defect. For a fixed piece, the sum of its three signed area differences from the others is four times its own area minus the total area. Each difference has absolute value at most the defect, which gives the factor of three.",
+      "definitions": "The quotient obtained by adding two to twice the integer discrepancy and dividing by three equals the ceiling in the manuscript.",
+      "dependencies": "Paper layout lines 896–917, 1330–1343, and 1832–1838, LowerBound.lean lines 28–34 and 58–76, Blueprint lines 21–33, and repaired Solution.lean lines 98–104.",
+      "hypotheses": "The quantified partition and noncongruence hypotheses suffice. A defect below the side length is a proof branch, with a separate argument for defects at or above the side length.",
+      "nonvacuity": "At side length twelve the chord parameter nineteen gives discrepancy two, the minimum, and the bound two is attained by the paper’s Pell construction.",
+      "quantifiers": "For every admissible partition at every allowed side length the inequality is in the lower-bound direction.",
+      "scope_and_credit": "Roldán posed the quoted question. Trureturing proved the capped four-piece analogue that the frozen target states.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty admissible class gives positive infinity in prose and a vacuous implication in the per-partition formulation.",
+      "clause": "minimum-defect-interpretation",
+      "conclusion": "A common lower bound on every defect is a lower bound on their minimum, and conversely. The extended minimum convention gives the same truth value in the empty case.",
+      "definitions": "The paper’s minimum is the least admissible defect, with positive infinity for an empty class. Lean expresses its lower bound using universal quantification over partitions.",
+      "dependencies": "Frozen README.md lines 11–23, Target.lean lines 73–78, and paper layout lines 165–168 and 956–962.",
+      "hypotheses": "Admissibility comprises the geometric partition conditions and pairwise noncongruence.",
+      "nonvacuity": "Corollary 5.5 gives side lengths with finite minimum defect and specifically gives defect two at side length twelve.",
+      "quantifiers": "For a fixed allowed side length, every admissible partition has defect at least the same right-hand side of the manuscript inequality.",
+      "scope_and_credit": "Roldán’s minimum convention connects the two readings. The proof establishes a uniform lower estimate on the minimum. Tightness at arbitrary side lengths is outside the target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1f2d21cac7c98929d8e4e3c7596898af08350ca39d6f890c2152c44b1290ce97",
+  "repository": "lean4human/L4H-20261214-021947-FD07-RoldanTaeuberArpFourPieceDefectLowerBound",
+  "reviewer_operation": "site-review-H2j4NCpXcxL1vISu9AyeF6v1GVmN6rPEDgRrbE9JG0Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript gives the complete selected answer and identifies the question verbatim. Section 10, problem (2), poses the comparison, Corollary 5.2 supplies its three-piece meaning, and the paper’s definitions and Proposition 7.1 fix the geometry. The two frozen display languages agree on the hypotheses, discrepancy and lower bound. The target expresses the equivalent per-partition inequality with the same domain and endpoint conventions. The prior-solution citation points to the Trureturing theorem invoked by the repaired solution.",
+  "source_digest": "ebaefaf3caacc1fab32074ad1745569491866ec5c3ace65d3b1f3d67e3479fc8",
+  "target_id": "proposition"
+}

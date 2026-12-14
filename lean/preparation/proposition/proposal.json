@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 2$ be an integer.",
+      "id": "side-length",
+      "lean_fragment": "∀ (n : ℤ) (hn : 2 ≤ n) (p : RoldanFourPieceBound.Pieces),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Consider partitions of the regular side-$n$ hexagon on the triangular lattice into exactly four nonempty, pairwise noncongruent convex polyiamonds. Each piece is a convex union of elementary triangles",
+      "id": "hexagon-and-partition",
+      "lean_fragment": "-- Axial coordinates use two unit vectors meeting at 60 degrees.\nstructure RoldanFourPieceBound.Cell where\n  x : ℤ\n  y : ℤ\n  upper : Bool\n  deriving DecidableEq\n\nprivate def RoldanFourPieceBound.diagonalLevel (c : RoldanFourPieceBound.Cell) : ℤ :=\n  c.x + c.y + (if c.upper then 1 else 0)\n\ndef RoldanFourPieceBound.cellRegion (c : RoldanFourPieceBound.Cell) : Set RoldanFourPieceBound.Plane :=\n  {z | ((c.x : ℝ) ≤ z.1 ∧ z.1 ≤ ((c.x + 1 : ℤ) : ℝ)) ∧\n       ((c.y : ℝ) ≤ z.2 ∧ z.2 ≤ ((c.y + 1 : ℤ) : ℝ)) ∧\n       ((RoldanFourPieceBound.diagonalLevel c : ℝ) ≤ z.1 + z.2 ∧\n         z.1 + z.2 ≤ ((RoldanFourPieceBound.diagonalLevel c + 1 : ℤ) : ℝ))}\n\ndef RoldanFourPieceBound.cellInHexagon (n : ℤ) (c : RoldanFourPieceBound.Cell) : Prop :=\n  -n ≤ c.x ∧ c.x + 1 ≤ n ∧ -n ≤ c.y ∧ c.y + 1 ≤ n ∧\n    -n ≤ RoldanFourPieceBound.diagonalLevel c ∧ RoldanFourPieceBound.diagonalLevel c + 1 ≤ n\n\nabbrev RoldanFourPieceBound.Pieces := Fin 4 → Finset RoldanFourPieceBound.Cell\n\ndef RoldanFourPieceBound.piece (p : RoldanFourPieceBound.Pieces) (i : Fin 4) : Set RoldanFourPieceBound.Plane :=\n  {z | ∃ c ∈ p i, z ∈ RoldanFourPieceBound.cellRegion c}\n\nstructure RoldanFourPieceBound.Partitions (n : ℤ) (p : RoldanFourPieceBound.Pieces) : Prop where\n  cover : ∀ c, (∃ i, c ∈ p i) ↔ RoldanFourPieceBound.cellInHexagon n c\n  disjoint : Pairwise (fun i j => Disjoint (p i) (p j))\n  nonempty : ∀ i, (p i).Nonempty\n  convex : ∀ i, Convex ℝ (RoldanFourPieceBound.piece p i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "pairwise noncongruent convex polyiamonds. Each piece is a convex union of elementary triangles, and congruence allows all plane isometries, including reflection.",
+      "id": "plane-congruence",
+      "lean_fragment": "private def RoldanFourPieceBound.squaredNorm (z : RoldanFourPieceBound.Plane) : ℝ :=\n  z.1 ^ 2 + z.1 * z.2 + z.2 ^ 2\n\ndef RoldanFourPieceBound.Congruent (s t : Set RoldanFourPieceBound.Plane) : Prop :=\n  ∃ f : RoldanFourPieceBound.Plane ≃ RoldanFourPieceBound.Plane, f '' s = t ∧\n    ∀ z w, RoldanFourPieceBound.squaredNorm (f z - f w) = RoldanFourPieceBound.squaredNorm (z - w)\n\ndef RoldanFourPieceBound.Noncongruent (p : RoldanFourPieceBound.Pieces) : Prop :=\n  Pairwise (fun i j =>\n    ¬ RoldanFourPieceBound.Congruent (RoldanFourPieceBound.piece p i)\n      (RoldanFourPieceBound.piece p j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Area counts elementary triangles, and the defect $\\Delta$ is the largest area minus the smallest.",
+      "id": "area-and-defect",
+      "lean_fragment": "def RoldanFourPieceBound.area (p : RoldanFourPieceBound.Pieces) (i : Fin 4) : ℤ := (p i).card\n\nnoncomputable def RoldanFourPieceBound.areas (p : RoldanFourPieceBound.Pieces) : Finset ℤ :=\n  Finset.univ.image (RoldanFourPieceBound.area p)\n\ntheorem RoldanFourPieceBound.areasNonempty (p : RoldanFourPieceBound.Pieces) : (RoldanFourPieceBound.areas p).Nonempty :=\n  Finset.univ_nonempty.image _\n\nnoncomputable def RoldanFourPieceBound.defect (p : RoldanFourPieceBound.Pieces) : ℤ :=\n  (RoldanFourPieceBound.areas p).max' (RoldanFourPieceBound.areasNonempty p) -\n    (RoldanFourPieceBound.areas p).min' (RoldanFourPieceBound.areasNonempty p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\delta_4(n)=\\min_{\\substack{x\\in\\mathbb{Z}\\\\ n<x<2n}} |2x^2-5n^2|.$$",
+      "id": "minimum-chord-discrepancy",
+      "lean_fragment": "private def RoldanFourPieceBound.discrepancyCandidates (n : ℤ) : Finset ℤ :=\n  (Finset.Ioo n (2 * n)).image (fun x => |2 * x ^ 2 - 5 * n ^ 2|)\n\nprivate theorem RoldanFourPieceBound.discrepancyCandidatesNonempty\n    (n : ℤ) (hn : 2 ≤ n) :\n    (RoldanFourPieceBound.discrepancyCandidates n).Nonempty :=\n  ⟨_, Finset.mem_image.mpr ⟨n + 1, Finset.mem_Ioo.mpr ⟨by omega, by omega⟩, rfl⟩⟩\n\nnoncomputable def RoldanFourPieceBound.delta4 (n : ℤ) (hn : 2 ≤ n) : ℤ :=\n  (RoldanFourPieceBound.discrepancyCandidates n).min'\n    (RoldanFourPieceBound.discrepancyCandidatesNonempty n hn)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "> Is there an analogue of Corollary 5.2 for four pieces?\n\nThe following bound gives an affirmative answer. For each integer $n\\ge 2$, define\n\n$$\\delta_4(n)=\\min_{\\substack{x\\in\\mathbb{Z}\\\\ n<x<2n}} |2x^2-5n^2|.$$\n\nShow that the four-piece minimum defect satisfies\n\n$$D_4(n)\\ge \\min\\!\\left\\{n,\\left\\lceil\\frac{2\\delta_4(n)}{3}\\right\\rceil\\right\\}.$$\n\nEquivalently, the right-hand side bounds the defect $\\Delta$ of every admissible partition from below.",
+      "id": "four-piece-lower-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℤ) (hn : 2 ≤ n) (p : RoldanFourPieceBound.Pieces),\n    RoldanFourPieceBound.Partitions n p →\n    RoldanFourPieceBound.Noncongruent p →\n    min n ((2 * RoldanFourPieceBound.delta4 n hn + 2) / 3) ≤\n      RoldanFourPieceBound.defect p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The minimum of these defects is $D_4(n)$, with $D_4(n)=+\\infty$ if there is no admissible partition.",
+      "id": "minimum-defect-interpretation",
+      "lean_fragment": "  ∀ (n : ℤ) (hn : 2 ≤ n) (p : RoldanFourPieceBound.Pieces),\n    RoldanFourPieceBound.Partitions n p →\n    RoldanFourPieceBound.Noncongruent p →\n    min n ((2 * RoldanFourPieceBound.delta4 n hn + 2) / 3) ≤\n      RoldanFourPieceBound.defect p",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4317e685c0803ceec579032c6fcd80af8d35eb49",
+  "reading": {
+    "en": {
+      "contribution": "The frozen statement gives an explicit lower bound on the difference between the largest and smallest areas in every admissible four-piece partition. The accompanying Lean proof transfers Trureturing’s theorem to the frozen definitions.",
+      "credit": "Érika Roldán posed the question and established the three-piece bound and the four-piece classification. Trureturing supplied the four-piece lower bound and its proof.",
+      "motivation": "Roldán asks whether the chord area method that bounds the minimum defect for three pieces also works for four. The four-piece problem needs a geometric argument because a partition can have several interface patterns.",
+      "statement": "> Is there an analogue of Corollary 5.2 for four pieces?\n\nThe following bound gives an affirmative answer. For each integer $n\\ge 2$, define\n\n$$\\delta_4(n)=\\min_{\\substack{x\\in\\mathbb{Z}\\\\ n<x<2n}} |2x^2-5n^2|.$$\n\nShow that the four-piece minimum defect satisfies\n\n$$D_4(n)\\ge \\min\\!\\left\\{n,\\left\\lceil\\frac{2\\delta_4(n)}{3}\\right\\rceil\\right\\}.$$\n\nEquivalently, the right-hand side bounds the defect $\\Delta$ of every admissible partition from below.",
+      "title": "Is there an analogue of Corollary 5.2 for four pieces?"
+    },
+    "zh": {
+      "contribution": "冻结命题给出每个合格四块分割中最大与最小块面积之差的显式下界。配套的 Lean 解答把 Trureturing 的定理转用于冻结定义。",
+      "credit": "Érika Roldán 提出原问，证明了三块分割的下界，并给出四块分割的分类。Trureturing 给出了四块分割的下界及其证明。",
+      "motivation": "Roldán 问，利用弦块面积为三块分割的最小缺陷建立下界的方法，能否推广到四块分割。四块分割的界面有多种形态，需要进一步的几何论证。",
+      "statement": "> 对于分成四块的情形，是否有推论 5.2 的类似结论？\n\n下列下界给出肯定答复。对每个整数 $n\\ge 2$，定义\n\n$$\\delta_4(n)=\\min_{\\substack{x\\in\\mathbb{Z}\\\\ n<x<2n}} |2x^2-5n^2|.$$\n\n证明四块分割的最小缺陷满足\n\n$$D_4(n)\\ge \\min\\!\\left\\{n,\\left\\lceil\\frac{2\\delta_4(n)}{3}\\right\\rceil\\right\\}.$$\n\n等价地，右端是每个满足条件的分割的缺陷 $\\Delta$ 的下界。",
+      "title": "对于分成四块的情形，是否有推论 5.2 的类似结论？"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-021947-FD07-RoldanTaeuberArpFourPieceDefectLowerBound",
+  "review_scope": {
+    "boundary_cases": "At side length two the open interval contains the integer three. Centered and degenerate boundary chords are excluded by the strict endpoints. Equality of the defect and side length is covered by the side-length branch. The empty partition class has minimum defect positive infinity by the paper’s convention.",
+    "correspondence": {
+      "conclusion": "The defect is at least the smaller of the side length and the ceiling of two thirds of the minimum chord discrepancy. Taking the minimum over admissible partitions yields the displayed minimum-defect statement, using the paper’s infinity convention for an empty class.",
+      "correspondence": "With three pieces, Corollary 5.2 uses the minimum absolute deviation of the chord area from the three-piece mean. For four pieces, the same chord area is compared with the four-piece mean. The proof derives an off-center cap that is an actual piece when defect is below the side length. The four areas give the scaled ceiling term, and the side-length cap covers the other case.",
+      "definitions": "The paper measures area in unit triangles, uses the full plane isometry group for congruence, and defines defect as maximum area minus minimum area. The target uses unit-cell cardinalities, a distance-preserving equivalence of the axial plane, and the same spread. The chord discrepancy is twice the smallest absolute difference between an off-center cap area and the four-piece mean.",
+      "hypotheses": "The target quantifies over all integers at least two and every partition into exactly four nonempty, pairwise noncongruent convex polyiamonds of the corresponding lattice hexagon. No partition shape or small-defect condition appears among the target hypotheses.",
+      "reviewer": "site-review-H2j4NCpXcxL1vISu9AyeF6v1GVmN6rPEDgRrbE9JG0Y",
+      "scope": "This gives the explicit four-piece lower-bound analogue asked for in the third subquestion. The truncation permits the lower bound to equal the side length when the discrepancy term is larger. Exact minimum values, attainment for general side lengths, and the Pell-family necessity for defect two require further results.",
+      "source_statement": "Section 10, problem (2), ends with the question “Is there an analogue of Corollary 5.2 for four pieces?” The frozen manuscript quotes that question verbatim and specifies an affirmative answer as a uniform chord-discrepancy lower bound."
+    },
+    "dependencies": "The paper supplies the geometric conventions, the chord area formula in Lemma 2.2, the three-piece comparison in Corollary 5.2, and the four interface forms in Proposition 7.1. The frozen target imports Mathlib. The repaired Lean solution imports Target and the pinned Trureturing LowerBound module. LowerBound invokes the cap-piece theorem and the four-area mean bound. The upstream Blueprint reports its Lean check and describes the cap argument.",
+    "domains": "The side length and chord parameter are integers. The parameter ranges over the open interval between one and two side lengths. Piece labels form a four-element type, each piece consists of a finite set of closed elementary triangles, and the real axial plane supplies convexity and congruence.",
+    "nonvacuity": "The discrepancy minimum always has the candidate one more than the side length. Corollary 5.5 supplies an admissible four-piece partition of side length twelve with areas 215, 216, 216, and 217 in unit triangles.",
+    "preparer": "site-publication-4317e685c0803ceec579032c6fcd80af8d35eb49",
+    "reviewer": "site-review-H2j4NCpXcxL1vISu9AyeF6v1GVmN6rPEDgRrbE9JG0Y",
+    "source_sha256": "ebaefaf3caacc1fab32074ad1745569491866ec5c3ace65d3b1f3d67e3479fc8",
+    "target_digest": "1f37d19aac50fbf70fcbfe35a096cf4c2ea4d7480ae61c510bb1fea7537ee17d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Érika Roldán"
+    ],
+    "locator": "arXiv:2612.12915v1, Section 10, problem (2), third subquestion",
+    "path": "README.md",
+    "prior_credit": "Érika Roldán posed the question. The trureturing repository provides the affirmative four-piece chord-discrepancy bound, documented in its LowerBound module and Blueprint.",
+    "revision": "4317e685c0803ceec579032c6fcd80af8d35eb49",
+    "sha256": "ebaefaf3caacc1fab32074ad1745569491866ec5c3ace65d3b1f3d67e3479fc8"
+  },
+  "source_digest": "ebaefaf3caacc1fab32074ad1745569491866ec5c3ace65d3b1f3d67e3479fc8",
+  "sources": {
+    "README.md": {
+      "sha256": "ebaefaf3caacc1fab32074ad1745569491866ec5c3ace65d3b1f3d67e3479fc8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev RoldanFourPieceBound.Plane := ℝ × ℝ\n\n-- Axial coordinates use two unit vectors meeting at 60 degrees.\nstructure RoldanFourPieceBound.Cell where\n  x : ℤ\n  y : ℤ\n  upper : Bool\n  deriving DecidableEq\n\nprivate def RoldanFourPieceBound.diagonalLevel (c : RoldanFourPieceBound.Cell) : ℤ :=\n  c.x + c.y + (if c.upper then 1 else 0)\n\ndef RoldanFourPieceBound.cellRegion (c : RoldanFourPieceBound.Cell) : Set RoldanFourPieceBound.Plane :=\n  {z | ((c.x : ℝ) ≤ z.1 ∧ z.1 ≤ ((c.x + 1 : ℤ) : ℝ)) ∧\n       ((c.y : ℝ) ≤ z.2 ∧ z.2 ≤ ((c.y + 1 : ℤ) : ℝ)) ∧\n       ((RoldanFourPieceBound.diagonalLevel c : ℝ) ≤ z.1 + z.2 ∧\n         z.1 + z.2 ≤ ((RoldanFourPieceBound.diagonalLevel c + 1 : ℤ) : ℝ))}\n\ndef RoldanFourPieceBound.cellInHexagon (n : ℤ) (c : RoldanFourPieceBound.Cell) : Prop :=\n  -n ≤ c.x ∧ c.x + 1 ≤ n ∧ -n ≤ c.y ∧ c.y + 1 ≤ n ∧\n    -n ≤ RoldanFourPieceBound.diagonalLevel c ∧ RoldanFourPieceBound.diagonalLevel c + 1 ≤ n\n\nabbrev RoldanFourPieceBound.Pieces := Fin 4 → Finset RoldanFourPieceBound.Cell\n\ndef RoldanFourPieceBound.piece (p : RoldanFourPieceBound.Pieces) (i : Fin 4) : Set RoldanFourPieceBound.Plane :=\n  {z | ∃ c ∈ p i, z ∈ RoldanFourPieceBound.cellRegion c}\n\nstructure RoldanFourPieceBound.Partitions (n : ℤ) (p : RoldanFourPieceBound.Pieces) : Prop where\n  cover : ∀ c, (∃ i, c ∈ p i) ↔ RoldanFourPieceBound.cellInHexagon n c\n  disjoint : Pairwise (fun i j => Disjoint (p i) (p j))\n  nonempty : ∀ i, (p i).Nonempty\n  convex : ∀ i, Convex ℝ (RoldanFourPieceBound.piece p i)\n\nprivate def RoldanFourPieceBound.squaredNorm (z : RoldanFourPieceBound.Plane) : ℝ :=\n  z.1 ^ 2 + z.1 * z.2 + z.2 ^ 2\n\ndef RoldanFourPieceBound.Congruent (s t : Set RoldanFourPieceBound.Plane) : Prop :=\n  ∃ f : RoldanFourPieceBound.Plane ≃ RoldanFourPieceBound.Plane, f '' s = t ∧\n    ∀ z w, RoldanFourPieceBound.squaredNorm (f z - f w) = RoldanFourPieceBound.squaredNorm (z - w)\n\ndef RoldanFourPieceBound.Noncongruent (p : RoldanFourPieceBound.Pieces) : Prop :=\n  Pairwise (fun i j =>\n    ¬ RoldanFourPieceBound.Congruent (RoldanFourPieceBound.piece p i)\n      (RoldanFourPieceBound.piece p j))\n\ndef RoldanFourPieceBound.area (p : RoldanFourPieceBound.Pieces) (i : Fin 4) : ℤ := (p i).card\n\nnoncomputable def RoldanFourPieceBound.areas (p : RoldanFourPieceBound.Pieces) : Finset ℤ :=\n  Finset.univ.image (RoldanFourPieceBound.area p)\n\ntheorem RoldanFourPieceBound.areasNonempty (p : RoldanFourPieceBound.Pieces) : (RoldanFourPieceBound.areas p).Nonempty :=\n  Finset.univ_nonempty.image _\n\nnoncomputable def RoldanFourPieceBound.defect (p : RoldanFourPieceBound.Pieces) : ℤ :=\n  (RoldanFourPieceBound.areas p).max' (RoldanFourPieceBound.areasNonempty p) -\n    (RoldanFourPieceBound.areas p).min' (RoldanFourPieceBound.areasNonempty p)\n\nprivate def RoldanFourPieceBound.discrepancyCandidates (n : ℤ) : Finset ℤ :=\n  (Finset.Ioo n (2 * n)).image (fun x => |2 * x ^ 2 - 5 * n ^ 2|)\n\nprivate theorem RoldanFourPieceBound.discrepancyCandidatesNonempty\n    (n : ℤ) (hn : 2 ≤ n) :\n    (RoldanFourPieceBound.discrepancyCandidates n).Nonempty :=\n  ⟨_, Finset.mem_image.mpr ⟨n + 1, Finset.mem_Ioo.mpr ⟨by omega, by omega⟩, rfl⟩⟩\n\nnoncomputable def RoldanFourPieceBound.delta4 (n : ℤ) (hn : 2 ≤ n) : ℤ :=\n  (RoldanFourPieceBound.discrepancyCandidates n).min'\n    (RoldanFourPieceBound.discrepancyCandidatesNonempty n hn)\n\n/-- The chord-discrepancy lower bound answering the third subquestion of Section 10 (2). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℤ) (hn : 2 ≤ n) (p : RoldanFourPieceBound.Pieces),\n    RoldanFourPieceBound.Partitions n p →\n    RoldanFourPieceBound.Noncongruent p →\n    min n ((2 * RoldanFourPieceBound.delta4 n hn + 2) / 3) ≤\n      RoldanFourPieceBound.defect p\n",
+    "state": "preparing",
+    "target_digest": "1f37d19aac50fbf70fcbfe35a096cf4c2ea4d7480ae61c510bb1fea7537ee17d"
+  },
+  "target_id": "proposition"
+}
