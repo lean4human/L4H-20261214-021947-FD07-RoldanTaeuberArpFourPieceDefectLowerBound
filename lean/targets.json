@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "1f37d19aac50fbf70fcbfe35a096cf4c2ea4d7480ae61c510bb1fea7537ee17d",
-      "source": {
-        "revision": "4317e685c0803ceec579032c6fcd80af8d35eb49",
-        "path": "README.md",
-        "sha256": "ebaefaf3caacc1fab32074ad1745569491866ec5c3ace65d3b1f3d67e3479fc8",
-        "authors": [
-          "Érika Roldán"
-        ],
-        "locator": "arXiv:2612.12915v1, Section 10, problem (2), third subquestion",
-        "prior_credit": "Érika Roldán posed the question. The trureturing repository provides the affirmative four-piece chord-discrepancy bound, documented in its LowerBound module and Blueprint."
-      },
       "reading": {
         "en": {
           "statement": "> Is there an analogue of Corollary 5.2 for four pieces?\n\nThe following bound gives an affirmative answer. For each integer $n\\ge 2$, define\n\n$$\\delta_4(n)=\\min_{\\substack{x\\in\\mathbb{Z}\\\\ n<x<2n}} |2x^2-5n^2|.$$\n\nShow that the four-piece minimum defect satisfies\n\n$$D_4(n)\\ge \\min\\!\\left\\{n,\\left\\lceil\\frac{2\\delta_4(n)}{3}\\right\\rceil\\right\\}.$$\n\nEquivalently, the right-hand side bounds the defect $\\Delta$ of every admissible partition from below.",
@@ -35,7 +23,43 @@
           "title": "对于分成四块的情形，是否有推论 5.2 的类似结论？",
           "value": "该下界把推论 5.2 的弦块面积方法推广到命题 7.1 的四种分割形态，对每个适用的边长都给出显式估计。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "At side length two the open interval contains the integer three. Centered and degenerate boundary chords are excluded by the strict endpoints. Equality of the defect and side length is covered by the side-length branch. The empty partition class has minimum defect positive infinity by the paper’s convention.",
+        "correspondence": {
+          "conclusion": "The defect is at least the smaller of the side length and the ceiling of two thirds of the minimum chord discrepancy. Taking the minimum over admissible partitions yields the displayed minimum-defect statement, using the paper’s infinity convention for an empty class.",
+          "correspondence": "With three pieces, Corollary 5.2 uses the minimum absolute deviation of the chord area from the three-piece mean. For four pieces, the same chord area is compared with the four-piece mean. The proof derives an off-center cap that is an actual piece when defect is below the side length. The four areas give the scaled ceiling term, and the side-length cap covers the other case.",
+          "definitions": "The paper measures area in unit triangles, uses the full plane isometry group for congruence, and defines defect as maximum area minus minimum area. The target uses unit-cell cardinalities, a distance-preserving equivalence of the axial plane, and the same spread. The chord discrepancy is twice the smallest absolute difference between an off-center cap area and the four-piece mean.",
+          "hypotheses": "The target quantifies over all integers at least two and every partition into exactly four nonempty, pairwise noncongruent convex polyiamonds of the corresponding lattice hexagon. No partition shape or small-defect condition appears among the target hypotheses.",
+          "reviewer": "site-review-H2j4NCpXcxL1vISu9AyeF6v1GVmN6rPEDgRrbE9JG0Y",
+          "scope": "This gives the explicit four-piece lower-bound analogue asked for in the third subquestion. The truncation permits the lower bound to equal the side length when the discrepancy term is larger. Exact minimum values, attainment for general side lengths, and the Pell-family necessity for defect two require further results.",
+          "source_statement": "Section 10, problem (2), ends with the question “Is there an analogue of Corollary 5.2 for four pieces?” The frozen manuscript quotes that question verbatim and specifies an affirmative answer as a uniform chord-discrepancy lower bound."
+        },
+        "dependencies": "The paper supplies the geometric conventions, the chord area formula in Lemma 2.2, the three-piece comparison in Corollary 5.2, and the four interface forms in Proposition 7.1. The frozen target imports Mathlib. The repaired Lean solution imports Target and the pinned Trureturing LowerBound module. LowerBound invokes the cap-piece theorem and the four-area mean bound. The upstream Blueprint reports its Lean check and describes the cap argument.",
+        "domains": "The side length and chord parameter are integers. The parameter ranges over the open interval between one and two side lengths. Piece labels form a four-element type, each piece consists of a finite set of closed elementary triangles, and the real axial plane supplies convexity and congruence.",
+        "evidence": {
+          "audit_sha256": "9340786927a5b2e6a814b6d361b20bf8088f0a27fc91d7fbfec967c53d3d1e6d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1f2d21cac7c98929d8e4e3c7596898af08350ca39d6f890c2152c44b1290ce97"
+        },
+        "nonvacuity": "The discrepancy minimum always has the candidate one more than the side length. Corollary 5.5 supplies an admissible four-piece partition of side length twelve with areas 215, 216, 216, and 217 in unit triangles.",
+        "preparer": "site-publication-4317e685c0803ceec579032c6fcd80af8d35eb49",
+        "reviewer": "site-review-H2j4NCpXcxL1vISu9AyeF6v1GVmN6rPEDgRrbE9JG0Y",
+        "source_sha256": "ebaefaf3caacc1fab32074ad1745569491866ec5c3ace65d3b1f3d67e3479fc8",
+        "target_digest": "1f37d19aac50fbf70fcbfe35a096cf4c2ea4d7480ae61c510bb1fea7537ee17d"
+      },
+      "source": {
+        "authors": [
+          "Érika Roldán"
+        ],
+        "locator": "arXiv:2612.12915v1, Section 10, problem (2), third subquestion",
+        "path": "README.md",
+        "prior_credit": "Érika Roldán posed the question. The trureturing repository provides the affirmative four-piece chord-discrepancy bound, documented in its LowerBound module and Blueprint.",
+        "revision": "4317e685c0803ceec579032c6fcd80af8d35eb49",
+        "sha256": "ebaefaf3caacc1fab32074ad1745569491866ec5c3ace65d3b1f3d67e3479fc8"
+      },
+      "state": "ready",
+      "target_digest": "1f37d19aac50fbf70fcbfe35a096cf4c2ea4d7480ae61c510bb1fea7537ee17d"
     }
   }
 }
