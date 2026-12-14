@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-021947-FD07-RoldanTaeuberArpFourPieceDefectLowerBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "1f37d19aac50fbf70fcbfe35a096cf4c2ea4d7480ae61c510bb1fea7537ee17d",
+      "source": {
+        "revision": "4317e685c0803ceec579032c6fcd80af8d35eb49",
+        "path": "README.md",
+        "sha256": "ebaefaf3caacc1fab32074ad1745569491866ec5c3ace65d3b1f3d67e3479fc8",
+        "authors": [
+          "Érika Roldán"
+        ],
+        "locator": "arXiv:2612.12915v1, Section 10, problem (2), third subquestion",
+        "prior_credit": "Érika Roldán posed the question. The trureturing repository provides the affirmative four-piece chord-discrepancy bound, documented in its LowerBound module and Blueprint."
+      },
+      "reading": {
+        "en": {
+          "statement": "> Is there an analogue of Corollary 5.2 for four pieces?\n\nThe following bound gives an affirmative answer. For each integer $n\\ge 2$, define\n\n$$\\delta_4(n)=\\min_{\\substack{x\\in\\mathbb{Z}\\\\ n<x<2n}} |2x^2-5n^2|.$$\n\nShow that the four-piece minimum defect satisfies\n\n$$D_4(n)\\ge \\min\\!\\left\\{n,\\left\\lceil\\frac{2\\delta_4(n)}{3}\\right\\rceil\\right\\}.$$\n\nEquivalently, the right-hand side bounds the defect $\\Delta$ of every admissible partition from below.",
+          "title": "Is there an analogue of Corollary 5.2 for four pieces?",
+          "value": "The bound extends the chord-area method in Corollary 5.2 to the four forms in Proposition 7.1 and gives an explicit estimate at every side length in its domain."
+        },
+        "zh": {
+          "statement": "> 对于分成四块的情形，是否有推论 5.2 的类似结论？\n\n下列下界给出肯定答复。对每个整数 $n\\ge 2$，定义\n\n$$\\delta_4(n)=\\min_{\\substack{x\\in\\mathbb{Z}\\\\ n<x<2n}} |2x^2-5n^2|.$$\n\n证明四块分割的最小缺陷满足\n\n$$D_4(n)\\ge \\min\\!\\left\\{n,\\left\\lceil\\frac{2\\delta_4(n)}{3}\\right\\rceil\\right\\}.$$\n\n等价地，右端是每个满足条件的分割的缺陷 $\\Delta$ 的下界。",
+          "title": "对于分成四块的情形，是否有推论 5.2 的类似结论？",
+          "value": "该下界把推论 5.2 的弦块面积方法推广到命题 7.1 的四种分割形态，对每个适用的边长都给出显式估计。"
+        }
+      }
+    }
+  }
 }
